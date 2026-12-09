@@ -4,7 +4,13 @@ import ast
 
 class Validator:
     """数据校验工具类，提供各种静态校验方法"""
-
+    def parse_input_safely(user_input):
+        """安全解析输入（修复后的版本）"""
+        import ast
+        try:
+            return ast.literal_eval(user_input)
+        except Exception:
+            return None
     @staticmethod
     def validate_username(username: str) -> Tuple[bool, str]:
         """校验用户名：非空、2-20字符、不含特殊符号"""
@@ -56,9 +62,3 @@ class Validator:
         if len(name) > 30:
             return False, "账本名称不能超过 30 个字符"
         return True, ""
-def parse_input_safely(user_input):
-    try:
-        # 修复：使用安全的 ast.literal_eval 替代危险的 eval
-        return ast.literal_eval(user_input)
-    except Exception:
-        return None
