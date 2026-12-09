@@ -22,9 +22,9 @@ class SettlementService:
         返回字典：{用户名: 余额}。负数代表需要出钱，正数代表代表垫付了钱需要收钱。
         """
         effective_trans = [t for t in self.trans_list if t.status == TransactionStatus.EFFECTIVE]
-        if not effective_trans:
+        # 修复：增加对成员列表为空的判断，防止除以 0
+        if not effective_trans or not self.book.members:
             return {m.user.username: 0.0 for m in self.book.members}
-
         total_expense = self.calculate_total_expense()
         member_count = len(self.book.members)
         

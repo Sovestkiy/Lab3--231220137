@@ -1,5 +1,6 @@
 import re
 from typing import Tuple
+import ast
 
 class Validator:
     """数据校验工具类，提供各种静态校验方法"""
@@ -57,7 +58,7 @@ class Validator:
         return True, ""
 def parse_input_safely(user_input):
     try:
-        # 故意植入的危险代码：使用 eval
-        return eval(user_input)
-    except Exception as e:
-        return str(e)
+        # 修复：使用安全的 ast.literal_eval 替代危险的 eval
+        return ast.literal_eval(user_input)
+    except Exception:
+        return None
