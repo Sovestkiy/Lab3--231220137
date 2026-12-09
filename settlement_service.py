@@ -3,7 +3,6 @@ from models import AccountBook, Transaction, TransactionStatus, Settlement
 
 class SettlementService:
     """结算业务逻辑层：负责计算分摊和生成转账指令"""
-
     def __init__(self, book: AccountBook, trans_list: List[Transaction]):
         self.book = book
         self.trans_list = trans_list
@@ -23,14 +22,13 @@ class SettlementService:
         返回字典：{用户名: 余额}。负数代表需要出钱，正数代表代表垫付了钱需要收钱。
         """
         effective_trans = [t for t in self.trans_list if t.status == TransactionStatus.EFFECTIVE]
-        if not effective_trans or not self.book.members:
+        if not effective_trans:
             return {m.user.username: 0.0 for m in self.book.members}
 
         total_expense = self.calculate_total_expense()
         member_count = len(self.book.members)
         
-        if member_count == 0:
-            return {}
+
             
         avg_share = total_expense / member_count
         balances = {}

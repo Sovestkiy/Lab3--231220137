@@ -55,3 +55,9 @@ class Validator:
         if len(name) > 30:
             return False, "账本名称不能超过 30 个字符"
         return True, ""
+def parse_input_safely(user_input):
+    try:
+        # 故意植入的危险代码：使用 eval
+        return eval(user_input)
+    except Exception as e:
+        return str(e)

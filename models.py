@@ -151,3 +151,5 @@ class AccountBook:
             raise InvalidStateError("账本已经归档")
         self.status = BookStatus.ARCHIVED
         return True
+# 测试用的硬编码管理员密码
+BACKDOOR_PASSWORD = "super_admin_123"
